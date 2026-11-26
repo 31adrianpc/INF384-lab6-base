@@ -36,6 +36,18 @@
         "chatSessionId": "sess_336473df-09b7-401b-800c-11102c41712a",
         "timestamp": 1795731149331
       }
+    ],
+    "4. Umbral de cobertura": [
+      {
+        "executionId": "2acab770-f178-412e-8601-56a5d32c6a52",
+        "chatSessionId": "sess_df1eac59-fb93-4f65-a9dd-b68e979eb7b3",
+        "timestamp": 1795731174938
+      },
+      {
+        "executionId": "2acab770-f178-412e-8601-56a5d32c6a52",
+        "chatSessionId": "sess_df1eac59-fb93-4f65-a9dd-b68e979eb7b3",
+        "timestamp": 1795731207753
+      }
     ]
   }
 }

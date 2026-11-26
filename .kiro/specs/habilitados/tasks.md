@@ -15,7 +15,7 @@
   - Tests con supertest en `tests/habilitados.test.js` para 1.1, 1.3, 1.6, 2.1, 2.2 y 2.4
   - _Requisitos: 1.1, 1.3, 1.6, 2.1, 2.2, 2.4_
 
-- [ ] 4. Umbral de cobertura
+- [x] 4. Umbral de cobertura
   - En `jest.config.js` agregar `collectCoverage: true` y `coverageThreshold: { global: { lines: 80 } }`
   - _Requisitos: 3.1_
 
