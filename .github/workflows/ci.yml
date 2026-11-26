@@ -22,3 +22,26 @@ jobs:
 
       - name: Ejecutar pruebas
         run: npm test
+
+  sca:
+    name: SCA (npm audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Auditar dependencias (bloquea high y critical)
+        run: npm audit --audit-level=high
+
+  secretos:
+    name: Secretos (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # historial completo, no solo el último commit
+      - name: Escanear todo el historial con gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:latest \
+            detect --source . --verbose --redact      

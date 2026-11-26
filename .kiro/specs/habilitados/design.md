@@ -82,3 +82,24 @@ Si el middleware actual no cumple esto, debe corregirse como parte de esta tarea
 - **Códigos duplicados en `aprobados`**: se tratan como uno solo, porque el algoritmo usa un `Set`. Repetir un código no cambia qué cursos están aprobados, así que no amerita un error.
 - **Lista vacía**: devuelve los cursos sin requisitos (req. 1.4), porque es el caso de un alumno que recién entra a ciclo 5.
 - **Orden de la respuesta**: el mismo orden de `data/cursos.json`, para que sea determinista y los tests puedan compararlo.
+
+## Gates del pipeline
+
+| Gate | Herramienta | Umbral | Bloquea / avisa | Etapa |
+| --- | --- | --- | --- | --- |
+| SCA | `npm audit --audit-level=high` | Falla con severidad alta o crítica | Bloquea | Pull request y push a main |
+| Secretos | gitleaks sobre todo el historial | Cualquier hallazgo | Bloquea | Pull request y push a main |
+| Cobertura | Jest `coverageThreshold` | Líneas < 80 % | Bloquea | Pull request y push a main |
+
+**SCA**
+- *Umbral high:* la política de TI prohíbe dependencias con severidad alta o crítica. Las de severidad baja o moderada quedan en el reporte del job y se planifican, sin detener el pipeline, para no dejarlo en rojo permanente por riesgos menores (umbral por tipo de control).
+- *Bloquea:* si solo avisara sería un reporte que nadie abre; la política exige que no lleguen a main.
+- *Etapa PR y main:* en el PR da feedback antes del merge, cuando corregir es barato. En main se repite porque una dependencia puede volverse vulnerable sin que cambie el código: se publica un aviso nuevo sobre una versión que ya usábamos.
+
+**Secretos**
+- *Umbral cualquier hallazgo:* un secreto no tiene severidad aceptable. Una vez en el historial queda expuesto aunque se borre después, así que no se registra para después: se detiene. Una clave ya rotada o un falso positivo se registra en `.gitleaksignore` con su razón.
+- *Bloquea:* mismo criterio; un secreto detectado detiene siempre.
+- *Historial completo:* escanear solo los commits nuevos no detecta secretos que ya estaban en el repositorio, como la clave de `config/ejemplo.env`.
+- *Etapa PR y main:* en el PR evita que el secreto llegue a main; en main es la red ante cambios que no pasaron por PR.
+
+**Cobertura:** bloquea por debajo de 80 % de líneas porque así lo fija la política de TI (req. 3.1). Se mide en PR y en main por la misma razón que los otros gates.
