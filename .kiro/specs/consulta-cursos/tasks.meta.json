@@ -1,0 +1,17 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Implementar `GET /cursos` con filtro por ciclo": [
+      {
+        "executionId": "0a3f40c4-c8db-4d75-b881-11d9b0afc4f8",
+        "chatSessionId": "sess_61e76b5e-6e24-44f1-b571-6af8dd4d7a1e",
+        "timestamp": 1795728814098
+      },
+      {
+        "executionId": "0a3f40c4-c8db-4d75-b881-11d9b0afc4f8",
+        "chatSessionId": "sess_61e76b5e-6e24-44f1-b571-6af8dd4d7a1e",
+        "timestamp": 1795729036739
+      }
+    ]
+  }
+}
