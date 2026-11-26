@@ -5,7 +5,7 @@
   - Tests unitarios en `tests/habilitados.service.test.js`
   - _Requisitos: 1.1, 1.2, 1.4, 1.5_
 
-- [ ] 2. Middleware de errores
+- [x] 2. Middleware de errores
   - En `src/app.js`, responder 400 a errores `entity.parse.failed` y 500 genérico sin stack al resto
   - Tests para 2.3 y 2.5
   - _Requisitos: 2.3, 2.5_

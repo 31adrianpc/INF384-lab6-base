@@ -12,6 +12,18 @@
         "chatSessionId": "sess_186a3e7c-a57f-47d9-a1fa-3d40da19471e",
         "timestamp": 1795730928083
       }
+    ],
+    "2. Middleware de errores": [
+      {
+        "executionId": "e7946259-4038-461f-8633-73f0cb1c77e7",
+        "chatSessionId": "sess_1b8fbf9b-4322-4275-84c7-4cd8010fd434",
+        "timestamp": 1795730992087
+      },
+      {
+        "executionId": "e7946259-4038-461f-8633-73f0cb1c77e7",
+        "chatSessionId": "sess_1b8fbf9b-4322-4275-84c7-4cd8010fd434",
+        "timestamp": 1795731043294
+      }
     ]
   }
 }

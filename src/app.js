@@ -16,7 +16,10 @@ app.use('/cursos', require('./routes/cursos'));
 // Generic error-handling middleware (must have 4 parameters for Express to treat it as error handler)
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.error(err);
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'cuerpo JSON inválido' });
+  }
+  console.error(err.message);
   res.status(500).json({ error: 'error interno del servidor' });
 });
 
