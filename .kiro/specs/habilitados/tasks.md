@@ -1,6 +1,6 @@
 # Plan de implementación: Cursos habilitados
 
-- [ ] 1. Servicio de habilitación
+- [x] 1. Servicio de habilitación
   - Crear `src/services/habilitados.js` con `calcularHabilitados(cursos, aprobados)` según el algoritmo de design.md
   - Tests unitarios en `tests/habilitados.service.test.js`
   - _Requisitos: 1.1, 1.2, 1.4, 1.5_
