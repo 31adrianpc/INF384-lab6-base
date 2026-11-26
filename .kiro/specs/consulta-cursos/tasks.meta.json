@@ -24,6 +24,18 @@
         "chatSessionId": "sess_6c944453-74e5-4a83-94bd-9bf3521a3fc2",
         "timestamp": 1795729373636
       }
+    ],
+    "3. Middleware de manejo de errores": [
+      {
+        "executionId": "acbeb9f7-4798-46ce-817e-3c97ffe80980",
+        "chatSessionId": "sess_5610b7e1-823f-4e09-8a6b-9c5799e4532d",
+        "timestamp": 1795729476217
+      },
+      {
+        "executionId": "acbeb9f7-4798-46ce-817e-3c97ffe80980",
+        "chatSessionId": "sess_5610b7e1-823f-4e09-8a6b-9c5799e4532d",
+        "timestamp": 1795729513908
+      }
     ]
   }
 }
