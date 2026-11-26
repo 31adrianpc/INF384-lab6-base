@@ -48,6 +48,18 @@
         "chatSessionId": "sess_df1eac59-fb93-4f65-a9dd-b68e979eb7b3",
         "timestamp": 1795731207753
       }
+    ],
+    "5. Tests de `src/util/formato.js`": [
+      {
+        "executionId": "aca05e8c-cc22-4675-ac8c-1cc18da6db0e",
+        "chatSessionId": "sess_e3cc6341-39af-462a-b820-f0575a2a2e72",
+        "timestamp": 1795731281482
+      },
+      {
+        "executionId": "aca05e8c-cc22-4675-ac8c-1cc18da6db0e",
+        "chatSessionId": "sess_e3cc6341-39af-462a-b820-f0575a2a2e72",
+        "timestamp": 1795731327649
+      }
     ]
   }
 }

@@ -19,6 +19,6 @@
   - En `jest.config.js` agregar `collectCoverage: true` y `coverageThreshold: { global: { lines: 80 } }`
   - _Requisitos: 3.1_
 
-- [ ] 5. Tests de `src/util/formato.js`
+- [x] 5. Tests de `src/util/formato.js`
   - Agregar `tests/formato.test.js` para cubrir sus funciones y llevar la cobertura de líneas a 80 % o más
   - _Requisitos: 3.1_
