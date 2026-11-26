@@ -12,6 +12,18 @@
         "chatSessionId": "sess_61e76b5e-6e24-44f1-b571-6af8dd4d7a1e",
         "timestamp": 1795729036739
       }
+    ],
+    "2. Implementar `GET /cursos/:codigo`": [
+      {
+        "executionId": "9b314c32-9c08-4f52-80f9-f9af5da0f0e7",
+        "chatSessionId": "sess_6c944453-74e5-4a83-94bd-9bf3521a3fc2",
+        "timestamp": 1795729303020
+      },
+      {
+        "executionId": "9b314c32-9c08-4f52-80f9-f9af5da0f0e7",
+        "chatSessionId": "sess_6c944453-74e5-4a83-94bd-9bf3521a3fc2",
+        "timestamp": 1795729373636
+      }
     ]
   }
 }

@@ -79,3 +79,45 @@ describe('GET /cursos', () => {
     expect(res.body).toEqual({ error: 'ciclo debe ser un entero entre 5 y 10' });
   });
 });
+
+describe('GET /cursos/:codigo', () => {
+  // Criterio 2.1: código existente devuelve el curso con sus requisitos resueltos
+  test('2.1 devuelve el curso con id, name, credits, cycle, type y prerequisites', async () => {
+    // 1INF29 (Sistemas Operativos) tiene prerequisito 1INF25 (Programación 2)
+    const res = await request(app).get('/cursos/1INF29');
+
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({
+      id: '1INF29',
+      name: 'Sistemas Operativos',
+      credits: expect.any(Number),
+      cycle: expect.any(Number),
+      type: expect.any(String),
+    });
+    expect(Array.isArray(res.body.prerequisites)).toBe(true);
+  });
+
+  test('2.1 cada prerequisito incluye id y name', async () => {
+    const res = await request(app).get('/cursos/1INF29');
+
+    expect(res.status).toBe(200);
+    expect(res.body.prerequisites).toHaveLength(1);
+    expect(res.body.prerequisites[0]).toEqual({ id: '1INF25', name: 'Programación 2' });
+  });
+
+  test('2.1 curso sin requisitos devuelve prerequisites vacío', async () => {
+    // 1GES92 no tiene prerequisitos
+    const res = await request(app).get('/cursos/1GES92');
+
+    expect(res.status).toBe(200);
+    expect(res.body.prerequisites).toEqual([]);
+  });
+
+  // Criterio 2.2: código inexistente → 404
+  test('2.2 código inexistente responde 404 con mensaje de error', async () => {
+    const res = await request(app).get('/cursos/NOEXISTE');
+
+    expect(res.status).toBe(404);
+    expect(res.body).toEqual({ error: 'curso no encontrado' });
+  });
+});
