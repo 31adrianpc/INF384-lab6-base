@@ -39,24 +39,39 @@ Complejidad: O(C × R) donde C = número de cursos y R = número máximo de requ
 
 ## Validaciones en la ruta
 
-| Condición | Respuesta |
-| --- | --- |
-| `aprobados` ausente o no es arreglo | `400 { "error": "aprobados debe ser un arreglo" }` |
-| `aprobados.length > 500` | `400 { "error": "aprobados no puede tener más de 500 elementos" }` |
-| Elementos no-cadena en el arreglo | Se filtran silenciosamente antes de construir el Set |
+Las validaciones se aplican en este orden:
+
+| # | Condición | Respuesta |
+| --- | --- | --- |
+| 1 | Cuerpo no es JSON válido | `400 { "error": "cuerpo JSON inválido" }` |
+| 2 | `aprobados` ausente o no es arreglo | `400 { "error": "aprobados debe ser un arreglo" }` |
+| 3 | `aprobados.length > 100` | `400 { "error": "aprobados admite como máximo 100 códigos" }` |
+| 4 | Algún elemento no cumple `^[A-Z0-9]{6}$` | `400 { "error": "código de curso inválido" }` |
+
+El cuerpo no-JSON lo intercepta un middleware de Express configurado para devolver `400` en lugar del `400` genérico de `body-parser`; ver sección de manejo de errores.
 
 ## Manejo de errores
 
-El middleware de errores existente en `src/app.js` DEBE omitir `stack` en la respuesta JSON para cualquier error 500. Si ese middleware aún lo expone, debe corregirse como parte de esta tarea.
+| Situación | Respuesta |
+| --- | --- |
+| JSON malformado (body-parser) | `400 { "error": "cuerpo JSON inválido" }` |
+| Error no controlado | `500 { "error": "error interno del servidor" }` — sin `stack` ni rutas internas |
+
+El middleware de errores existente en `src/app.js` debe:
+1. Detectar errores con `err.type === 'entity.parse.failed'` (los que lanza body-parser) y responder 400 con el mensaje estandarizado.
+2. Para cualquier otro error, responder 500 omitiendo `err.stack` del cuerpo JSON.
+
+Si el middleware actual no cumple esto, debe corregirse como parte de esta tarea.
 
 ## Estrategia de pruebas
 
-- Tests de ruta con supertest: un test por criterio de aceptación funcional (1.1–1.6) y uno por criterio de seguridad (2.1–2.4).
+- Tests de ruta con supertest: un test por criterio de aceptación funcional (1.1–1.6) y uno por criterio de seguridad (2.1–2.5).
 - Test unitario de `src/services/habilitados.js` con datos sintéticos para verificar la lógica pura.
-- La cobertura de líneas del proyecto debe mantenerse en ≥ 80 % (`jest --coverage`).
+- La cobertura de líneas debe mantenerse en ≥ 80 %; el pipeline falla si baja de ese umbral (`jest --coverage --coverageThreshold`).
 
 ## Decisiones de diseño
 
-- **Sin dependencias nuevas.** La validación se hace con comprobaciones nativas de JavaScript (`Array.isArray`, `typeof`).
-- **Extracción al servicio.** La lógica de habilitación vive en `src/services/habilitados.js` y no en la ruta, para poder probarse sin levantar Express y para cumplir la cobertura requerida.
-- **Límite de 500 elementos.** El catálogo actual tiene 87 cursos; 500 es un margen amplio y bloquea el vector de denegación de servicio documentado.
+- **Sin dependencias nuevas.** La validación de formato usa una expresión regular nativa (`/^[A-Z0-9]{6}$/`); el resto usa `Array.isArray` y comparaciones de tipo.
+- **Extracción al servicio.** La lógica de habilitación vive en `src/services/habilitados.js` y no en la ruta, para poder probarse sin levantar Express y para facilitar la cobertura requerida.
+- **Límite de 100 elementos.** El catálogo tiene 87 cursos; un arreglo de más de 100 no tiene sentido de negocio y bloquea el vector de denegación de servicio documentado.
+- **Validación estricta de formato.** Rechazar en lugar de filtrar silenciosamente hace el contrato explícito y evita que valores inesperados lleguen a la lógica de negocio.
