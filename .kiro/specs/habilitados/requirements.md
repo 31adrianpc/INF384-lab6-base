@@ -30,16 +30,18 @@ Funcionalidad para que un alumno descubra qué cursos puede matricular dado el c
 
 #### Criterios de aceptación
 
-2.1 CUANDO el arreglo `aprobados` contenga más de 500 elementos, EL sistema DEBE responder 400 con `{ "error": "..." }` antes de procesar la consulta, para evitar que cargas grandes bloqueen el servicio.  
+2.1 SI el arreglo aprobados contiene más de 100 elementos, EL sistema DEBE responder 400 con { "error": "aprobados admite como máximo 100 códigos" }.  
 *Origen: una lista de 5 000 códigos dejó el servicio sin responder durante 40 segundos.*
 
-2.2 SI el cuerpo de la solicitud contiene valores de tipo no-cadena en el arreglo `aprobados` (números, objetos, nulos u otros), EL sistema DEBE ignorar esos elementos O responder 400; en ningún caso DEBE evaluar esos valores como código de curso ni incluirlos en la lógica de habilitación.  
+2.2 SI algún elemento de aprobados no es una cadena con formato ^[A-Z0-9]{6}$, EL sistema DEBE responder 400 con { "error": "código de curso inválido" }.  
 *Origen: valor `1INF30<script>` causó un 500 que exponía el stack trace con rutas internas del servidor.*
 
-2.3 EL sistema NUNCA DEBE devolver stack traces ni rutas internas del sistema de archivos en ninguna respuesta, incluyendo respuestas de error 500.
+2.3 SI ocurre un error no controlado, EL sistema DEBE responder 500 con { "error": "error interno del servidor" }, sin stack trace ni rutas del sistema de archivos en el cuerpo.
 
 2.4 SI el campo `aprobados` no es un arreglo (por ejemplo, si llega como cadena de texto), EL sistema DEBE responder 400 con `{ "error": "aprobados debe ser un arreglo" }`.  
 *Origen: `{"aprobados": "1INF25"}` respondió 200 con resultados incorrectos.*
+
+2.5 SI el cuerpo de la solicitud no es JSON válido, EL sistema DEBE responder 400 con { "error": "cuerpo JSON inválido" }.
 
 ### Requisito 3: Calidad
 
@@ -47,4 +49,4 @@ Funcionalidad para que un alumno descubra qué cursos puede matricular dado el c
 
 #### Criterios de aceptación
 
-3.1 La cobertura de líneas del proyecto NO DEBE bajar de 80 % al ejecutar `npm test`.
+3.1 SI la cobertura de líneas es menor a 80 %, EL pipeline DEBE fallar.
