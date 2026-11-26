@@ -48,7 +48,7 @@ Las validaciones se aplican en este orden:
 | 3 | `aprobados.length > 100` | `400 { "error": "aprobados admite como máximo 100 códigos" }` |
 | 4 | Algún elemento no cumple `^[A-Z0-9]{6}$` | `400 { "error": "código de curso inválido" }` |
 
-El cuerpo no-JSON lo intercepta un middleware de Express configurado para devolver `400` en lugar del `400` genérico de `body-parser`; ver sección de manejo de errores.
+El cuerpo no-JSON lo intercepta el middleware de errores, que hoy responde 500; debe responder 400 (ver Manejo de errores).
 
 ## Manejo de errores
 
@@ -75,3 +75,10 @@ Si el middleware actual no cumple esto, debe corregirse como parte de esta tarea
 - **Extracción al servicio.** La lógica de habilitación vive en `src/services/habilitados.js` y no en la ruta, para poder probarse sin levantar Express y para facilitar la cobertura requerida.
 - **Límite de 100 elementos.** El catálogo tiene 87 cursos; un arreglo de más de 100 no tiene sentido de negocio y bloquea el vector de denegación de servicio documentado.
 - **Validación estricta de formato.** Rechazar en lugar de filtrar silenciosamente hace el contrato explícito y evita que valores inesperados lleguen a la lógica de negocio.
+
+## Decisiones sobre casos no definidos en el pedido
+
+- **Código con formato válido que no existe en el catálogo** (ej. `"ZZZ999"`): se ignora y no responde 400 (req. 1.5). Un alumno puede tener aprobados cursos que no están en este catálogo (por ejemplo, de Estudios Generales); rechazarlos bloquearía consultas legítimas.
+- **Códigos duplicados en `aprobados`**: se tratan como uno solo, porque el algoritmo usa un `Set`. Repetir un código no cambia qué cursos están aprobados, así que no amerita un error.
+- **Lista vacía**: devuelve los cursos sin requisitos (req. 1.4), porque es el caso de un alumno que recién entra a ciclo 5.
+- **Orden de la respuesta**: el mismo orden de `data/cursos.json`, para que sea determinista y los tests puedan compararlo.
