@@ -10,7 +10,7 @@
   - Tests para 2.3 y 2.5
   - _Requisitos: 2.3, 2.5_
 
-- [ ] 3. Ruta POST /habilitados
+- [x] 3. Ruta POST /habilitados
   - Crear `src/routes/habilitados.js` con las validaciones en el orden de design.md y montarlo en `src/app.js`
   - Tests con supertest en `tests/habilitados.test.js` para 1.1, 1.3, 1.6, 2.1, 2.2 y 2.4
   - _Requisitos: 1.1, 1.3, 1.6, 2.1, 2.2, 2.4_
